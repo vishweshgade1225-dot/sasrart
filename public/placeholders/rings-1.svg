@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+<rect width="1200" height="1500" fill="#e9e8e5"/>
+<g transform="translate(0 0) scale(1)"><circle cx="600" cy="800" r="190" fill="none" stroke="#7a7874" stroke-width="40"/><path d="M540 600 L 600 520 L 660 600 L 600 650Z" fill="#5d5b58"/></g>
+<g font-family="Helvetica, Arial, sans-serif" fill="#55534f" letter-spacing="6">
+<text x="600" y="1430" font-size="26" text-anchor="middle">PLACEHOLDER IMAGE</text>
+</g></svg>
