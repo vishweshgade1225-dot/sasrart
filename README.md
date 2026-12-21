@@ -2,7 +2,7 @@
 
 *Art to admire. Jewelry to treasure.*
 
-**Live demo:** https://vishweshgade1225-dot.github.io/sasrart/ — sample products and placeholder images, not connected to a database. Its `/admin` accepts any email and password, and changes stay in your own browser.
+**Website:** https://vishweshgade1225-dot.github.io/sasrart/ (shows the demo until Supabase is connected; see §4 and §8).
 
 A storefront for **SASRART** by **Sahasra Upparapally**, with a private owner dashboard.
 Visitors browse and save pieces and enquire on WhatsApp. There is no checkout, no payments and no customer accounts.
@@ -104,9 +104,9 @@ sasrart/
 ## 4. Supabase setup (hosted project)
 
 1. **Create a project** at <https://supabase.com/dashboard> and choose a region close to India (e.g. Mumbai `ap-south-1`).
-2. **Create the database.** Open **SQL Editor → New query**, paste all of `supabase/migrations/20261220000000_sasrart_schema.sql` and run it.
-   *(If you use the Supabase CLI instead: `npx supabase link --project-ref <ref>` then `npx supabase db push`.)*
-3. **Add starter content.** In SQL Editor, run `supabase/seed.sql`. This adds the categories, demo products, FAQs and homepage text.
+2. **Create the database and starter content.** Open **SQL Editor → New query**, paste all of `supabase/setup-all.sql` and run it. That one file is the schema, security rules and storage bucket (`migrations/…_sasrart_schema.sql`) followed by the starter content (`seed.sql`).
+   *(If you use the Supabase CLI instead: `npx supabase link --project-ref <ref>`, then `npx supabase db push`, then run `seed.sql`.)*
+3. *(Step 2 already added the categories, demo products, FAQs and homepage text.)*
 4. **Turn off public sign-ups.** Go to **Authentication → Sign In / Providers**, turn **off** “Allow new users to sign up” and keep **Email** enabled.
 5. **Set the URLs** used in password-reset emails. In **Authentication → URL Configuration**, set
    - **Site URL** to `https://your-domain.com`
@@ -212,9 +212,11 @@ The site is a static single-page app, so any static host works. The steps for **
 **Netlify**
 - Set the build command to `npm run build` and the publish directory to `dist`, and add the same environment variables. `public/_redirects` handles routing.
 
-**Demo on GitHub Pages**
-- `.github/workflows/deploy-demo.yml` rebuilds the demo on every push to `main` and publishes it to GitHub Pages. In the repository's **Settings → Pages**, the source must be set to **GitHub Actions**.
-- The demo is not the production site. Deploy the real site (with the Supabase variables) on Vercel or Netlify as described above.
+**GitHub Pages (current hosting)**
+- `.github/workflows/deploy.yml` rebuilds and publishes the site on every push to `main` (repository **Settings → Pages → Source: GitHub Actions**).
+- If `.env.production` contains `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, it builds the **real site** at `https://<user>.github.io/<repo>/`, with a `404.html` copy so direct links like `/product/...` and `/admin` work. Otherwise it builds the **demo**.
+- Committing the anon/publishable key in `.env.production` is safe, because it is public by design and Row Level Security protects the data. **Never** commit the service_role/secret key.
+- Limitation: on GitHub Pages, direct visits to inner pages are served through `404.html`, so search engines index the homepage well but product pages less well. For the best SEO, later move to Vercel or Netlify with a custom domain (steps above).
 
 **After deploying**
 - Put the live domain into Supabase **Site URL** and **Redirect URLs** (step 4.5).

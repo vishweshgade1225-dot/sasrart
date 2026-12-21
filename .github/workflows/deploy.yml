@@ -1,0 +1,52 @@
+# Builds the site and publishes it to GitHub Pages on every push to main.
+# - If .env.production contains the Supabase URL + anon key → the REAL site (live database).
+# - Otherwise → the self-contained DEMO (sample data kept in each visitor's browser).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: |
+          if grep -q '^VITE_SUPABASE_URL=https://' .env.production 2>/dev/null && grep -q '^VITE_SUPABASE_ANON_KEY=..' .env.production; then
+            echo "Building the REAL site (Supabase configured)"
+            VITE_BASE="/${GITHUB_REPOSITORY#*/}/" npx vite build --outDir site
+            cp site/index.html site/404.html   # lets /collections, /product/... and /admin links open directly
+          else
+            echo "No Supabase settings in .env.production — building the DEMO"
+            VITE_DEMO_MODE=true VITE_ROUTER=hash VITE_BASE=./ npx vite build --outDir site
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
