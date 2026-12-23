@@ -1,0 +1,12 @@
+[build]
+  command = "npx vite build"
+  publish = "dist"
+
+[build.environment]
+  VITE_BASE = "/"
+  VITE_SITE_URL = "https://sasrart.netlify.app"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
