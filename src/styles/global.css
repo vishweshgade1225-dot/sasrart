@@ -446,8 +446,8 @@ main:focus { outline: none; }
   .site-footer__grid > div:first-child { grid-column: auto; }
 }
 
-/* floating WhatsApp */
-.wa-float { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 50; display: inline-flex; align-items: center; gap: 0.6rem; height: 58px; padding: 0 1.05rem; border-radius: 999px; background: var(--black); color: var(--white); box-shadow: 0 10px 30px -8px rgba(0,0,0,0.45); transition: transform 0.35s var(--ease); }
+/* Keep chat above the Netlify badge and the mobile safe area. */
+.wa-float { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 50; display: inline-flex; align-items: center; gap: 0.6rem; height: 58px; padding: 0 1.05rem; border-radius: 999px; background: var(--black); color: var(--white); box-shadow: 0 10px 30px -8px rgba(0,0,0,0.45); transition: transform 0.35s var(--ease); }
 .wa-float:hover { transform: translateY(-3px); }
 .wa-float__label { display: none; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
 @media (min-width: 700px) { .wa-float__label { display: inline; } }
